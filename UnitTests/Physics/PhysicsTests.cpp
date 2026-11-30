@@ -2635,7 +2635,7 @@ TEST_SUITE("PhysicsTests")
 		Body &body = c.CreateBox(RVec3::sZero(), Quat::sIdentity(), EMotionType::Dynamic, EMotionQuality::Discrete, Layers::MOVING, Vec3::sOne());
 
 		// 1 milliradian in total. At this step size a step changes a quaternion component by only a few units in the last place,
-		// so rounding errors accumulate (up to 9% measured) and may differ per platform. Allow an error of 50% (an engine that does not turn
+		// so rounding errors accumulate (up to 9% measured) and may differ per platform. Allow an error of 15% (an engine that does not turn
 		// the body is off by 100%): this single vector bound checks that the body turns by roughly the right amount about roughly the right axis.
 		constexpr int cNumSteps = 2000;
 		constexpr float cAnglePerStep = 5.0e-7f;
@@ -2651,7 +2651,7 @@ TEST_SUITE("PhysicsTests")
 
 				// For small angles the imaginary part of the delta rotation is half the rotation vector
 				const Vec3 turned = 2.0f * (body.GetRotation() * initial.Conjugated()).EnsureWPositive().GetXYZ();
-				CHECK_APPROX_EQUAL(turned, cTotalAngle * axis, 0.5f * cTotalAngle);
+				CHECK_APPROX_EQUAL(turned, cTotalAngle * axis, 0.15f * cTotalAngle);
 				CHECK(body.GetRotation().IsNormalized());
 			}
 	}
